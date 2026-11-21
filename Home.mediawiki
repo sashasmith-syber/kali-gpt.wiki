@@ -1,0 +1,91 @@
+Overview
+Net-Reaper-Claude Integration Architecture/app/package-lock.json
+Net-Reaper-Claude Integration Architecture/app/package.json
+TODO.md
+backend/requirements.txt
+desktop-defender/package.json
+Purpose and scope
+kali-gpt is a monorepo containing the KaliGPT backend, the Net-Reaper Claude Integration dashboard, Desktop Defender, and repository security documentation. This page introduces how those areas fit together; component maps and local setup are covered in Repository Layout and Components and Getting Started and Local Development. 
+backend/requirements.txt
+#1-26
+; 
+Net-Reaper-Claude Integration Architecture/app/package.json
+#1-10
+; 
+desktop-defender/package.json
+#1-11
+; 
+TODO.md
+#5-23
+
+Sources: backend/requirements.txt, Net-Reaper-Claude Integration Architecture/app/package.json, desktop-defender/package.json, TODO.md
+
+Monorepo at a glance
+The backend’s declared dependencies include FastAPI, Uvicorn, Pydantic, and slowapi. The Net-Reaper dashboard app declares Vite scripts and React dependencies. Desktop Defender describes itself as an Electron, React, and Python local-agent app; its package manifest provides Electron and renderer development/build scripts. 
+backend/requirements.txt
+#1-26
+; 
+Net-Reaper-Claude Integration Architecture/app/package.json
+#1-10
+; 
+Net-Reaper-Claude Integration Architecture/app/package.json
+#46-50
+; 
+desktop-defender/package.json
+#1-11
+
+The repository also includes security-related dependency pins and a security audit TODO that references credential hardening for the backend and Desktop Defender agent. For implementation details and setup instructions, see the child pages linked above. 
+backend/requirements.txt
+#12-23
+; 
+TODO.md
+#1-39
+
+Sources: backend/requirements.txt, Net-Reaper-Claude Integration Architecture/app/package.json, desktop-defender/package.json, TODO.md
+
+System names mapped to code entities
+Diagram: Product areas and their repository entry points
+
+Loading diagram…
+Sources: backend/requirements.txt, Net-Reaper-Claude Integration Architecture/app/package.json, desktop-defender/package.json, TODO.md
+
+Component roles
+KaliGPT backend	backend/requirements.txt	Python API stack, including FastAPI and Uvicorn.
+Net-Reaper dashboard	Net-Reaper-Claude Integration Architecture/app/package.json	React app with Vite-based development, build, lint, and preview scripts.
+Desktop Defender	desktop-defender/package.json	Electron app with a React renderer and local Python agent.
+Security planning	TODO.md	Tracks security fixes and hardening work across backend and Desktop Defender.
+backend/requirements.txt
+#1-26
+; 
+Net-Reaper-Claude Integration Architecture/app/package.json
+#1-10
+; 
+desktop-defender/package.json
+#1-11
+; 
+TODO.md
+#1-39
+
+Sources: backend/requirements.txt, Net-Reaper-Claude Integration Architecture/app/package.json, desktop-defender/package.json, TODO.md
+
+Repository security context
+Security-related backend dependencies include PyJWT, cryptography, bcrypt, and slowapi; the requirements file also records rationale for selected pins. The TODO documents credential-related fixes involving backend/auth.py, desktop-defender/agent/main.py, desktop-defender/electron/main.js, and desktop-defender/renderer/src/App.jsx. See the repository security pages listed in the wiki contents for broader policy and CI/CD coverage. 
+backend/requirements.txt
+#12-23
+; 
+TODO.md
+#5-39
+
+Sources: backend/requirements.txt, TODO.md
+
+System-to-implementation relationships
+Diagram: Frontend and agent implementation pointers
+
+Loading diagram…
+Sources: Net-Reaper-Claude Integration Architecture/app/package.json, desktop-defender/package.json, TODO.md
+
+Further reading
+For the top-level directory map and component responsibilities, see Repository Layout and Components.
+For dependency installation and running the apps locally, see Getting Started and Local Development.
+Sources: backend/requirements.txt, Net-Reaper-Claude Integration Architecture/app/package.json, desktop-defender/package.json# # ## * * 
+<img width="3840" height="2016" alt="05 11 2026_08 23 34_REC" src="https://github.com/user-attachments/assets/a2e7d207-5855-460c-b203-b979f2ea0de8" />
